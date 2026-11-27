@@ -1,11 +1,30 @@
 import type { Metadata } from "next";
+import { DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"],
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
 export const metadata: Metadata = {
-  title: "Piezowabe Energy Pvt. Ltd. | Solar & EV Solutions",
-  description: "Explore rooftop solar, commercial solar, and EV charging solutions with Piezowabe Energy in Agra.",
+  title: "Piezowabe Energy | Powering the Future with Every Step",
+  description:
+    "Innovative clean energy solutions through solar and piezoelectric technologies. Transform sunlight and footsteps into sustainable power.",
+  openGraph: {
+    title: "Piezowabe Energy Pvt. Ltd.",
+    description: "Innovative clean energy solutions through solar and piezoelectric technologies.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -15,7 +34,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" id="top">
-      <body className="min-h-full flex flex-col text-[#172b40] antialiased">
+      <body className={`${dmSans.variable} ${manrope.variable}`}>
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
