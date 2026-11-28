@@ -7,8 +7,8 @@ export default function About() {
         <div className="about-media">
           <div className="about-photo">
             <Image
-              src="/images/company-signboard-trimmed.png"
-              alt="Piezowabe Energy signboard featuring its solar and EV charging services"
+              src="/images/about-premium-rooftop-solar.png"
+              alt="Modern home with rooftop solar panels under a clear blue sky"
               fill
               sizes="(max-width: 850px) 92vw, 46vw"
             />
@@ -18,9 +18,7 @@ export default function About() {
           <div className="kicker">Built on local expertise</div>
           <h2>Good solar starts with listening.</h2>
           <p className="lead">
-            Piezowabe Energy works with homeowners and businesses exploring solar
-            panels and EV charging. We help you understand what is practical for
-            your property, not just what looks good on paper.
+            Piezowabe Energy is an India-based B2B procurement and supply partner. We source Tier-1 solar modules, inverters, and BESS for utility-scale international projects, managing end-to-end export documentation and logistics.
           </p>
           <div className="about-note">
             <b>From first conversation to final planning</b>

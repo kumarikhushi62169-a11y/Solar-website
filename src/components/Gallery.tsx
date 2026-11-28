@@ -2,28 +2,41 @@ import Image from "next/image";
 
 const campaigns = [
   {
-    image: "/images/piezowabe/piezowabe-02.jpg",
-    alt: "Home rooftop solar campaign with solar panels and contact information",
+    image: "/images/about-premium-rooftop-solar.png",
+    alt: "Modern home with rooftop solar panels",
+    sector: "Utility-Scale Solar",
+    position: "center",
+    scale: "1.08",
   },
   {
-    image: "/images/piezowabe/piezowabe-03.jpg",
-    alt: "Solar panels with a campaign message about reducing energy bills",
+    image: "/images/hero-background-sharp.webp",
+    alt: "Rooftop solar panels on a home surrounded by greenery",
+    sector: "Smart City Walkways",
+    position: "center",
   },
   {
     image: "/images/piezowabe/piezowabe-07.jpg",
     alt: "Solar electric fencing campaign for farm security",
+    sector: "Solar Electric Fencing",
+    position: "50% 50%",
   },
   {
     image: "/images/piezowabe/piezowabe-08.jpg",
     alt: "Solar technician promoting solar panel installation",
+    sector: "Rooftop Solar",
+    position: "50% 50%",
   },
   {
     image: "/images/piezowabe/piezowabe-09.jpg",
     alt: "Solar product and seasonal offer campaign artwork",
+    sector: "Commercial Solar",
+    position: "50% 50%",
   },
   {
     image: "/images/piezowabe/piezowabe-11.jpg",
     alt: "Home solar campaign showing rooftop panels and a solar installer",
+    sector: "Metro & Airport Infrastructure",
+    position: "50% 50%",
   },
 ];
 
@@ -46,8 +59,13 @@ export default function Gallery() {
                   fill
                   sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 30vw"
                   className="project-poster"
+                  style={{
+                    objectPosition: campaign.position ?? "50% 50%",
+                    transform: campaign.scale ? `scale(${campaign.scale})` : undefined,
+                  }}
                 />
               </div>
+              <div className="project-sector">{campaign.sector}</div>
             </article>
           ))}
         </div>

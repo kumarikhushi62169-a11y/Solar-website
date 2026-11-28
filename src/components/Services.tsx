@@ -25,6 +25,7 @@ const products = [
     text: "Innovative flooring that harvests energy from footsteps in high-footfall areas such as malls, airports and metro stations.",
     image: "/images/solar-farm.png",
     alt: "Aerial view of a solar farm with rows of photovoltaic panels",
+    imageScale: 1.12,
     href: "#technology",
     action: "Learn more →",
   },
@@ -52,6 +53,8 @@ const products = [
     text: "Tailored renewable energy systems shaped around your facility, goals and infrastructure needs.",
     image: "/images/service-commercial.jpg",
     alt: "Commercial solar installation application",
+    imagePosition: "center top",
+    imageScale: 1.08,
     href: "#contact",
     action: "Talk to our team →",
   },
@@ -70,7 +73,17 @@ export default function Services() {
           {products.map((product) => (
             <article className="card" key={product.title}>
               <div className="card-media">
-                <Image src={product.image} alt={product.alt} fill sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 30vw" />
+                <Image
+                  src={product.image}
+                  alt={product.alt}
+                  fill
+                  sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 30vw"
+                  style={{
+                    objectPosition: product.imagePosition ?? "center",
+                    transform: product.imageScale ? `scale(${product.imageScale})` : undefined,
+                    transformOrigin: product.imagePosition ?? "center",
+                  }}
+                />
               </div>
               <div className="cardbody">
                 <span className="tag">{product.tag}</span>
