@@ -22,10 +22,7 @@ export default function About() {
           </p>
           <div className="about-note">
             <b>From first conversation to final planning</b>
-            <span>
-              A personal, straightforward approach based at Hanuman Chauraha,
-              Moti Katra, Agra.
-            </span>
+            <span>Based in India</span>
           </div>
           <div className="about-tags" aria-label="Our services">
             <span>Residential solar</span>

@@ -1,8 +1,7 @@
 const highlights = [
-  ["100%", "Clean Energy"],
-  ["70%", "Lower Bills"],
-  ["25+ Years", "Life Span"],
-  ["A Greener", "Planet"],
+  ["162.5 MW", "Pipeline"],
+  ["Tier-1", "Partners"],
+  ["Export", "Ready"],
 ];
 
 export default function Stats() {

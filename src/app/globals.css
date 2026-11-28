@@ -328,7 +328,7 @@ textarea {
 
 .statgrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   width: min(1480px, 90%);
   padding: 0;
 }
@@ -534,6 +534,12 @@ h2 {
   overflow: hidden;
 }
 
+.card-media-inset {
+  height: 178px;
+  margin: 6px;
+  border-radius: 10px;
+}
+
 .card-media img {
   width: 100%;
   height: 100%;
@@ -568,6 +574,35 @@ h2 {
   color: var(--green);
   font-size: 13px;
   font-weight: 800;
+}
+
+.datasheet-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid #9fc2ad;
+  border-radius: 8px;
+  background: #c9e2d2;
+  color: var(--green-dark);
+  cursor: pointer;
+  font: 700 13px var(--font-manrope), "Segoe UI", Arial, sans-serif;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.datasheet-button:disabled {
+  border-color: #9fc2ad;
+  background: #c9e2d2;
+  color: var(--green-dark);
+  opacity: 1;
+  cursor: pointer;
+}
+
+.datasheet-button:not(:disabled):hover {
+  border-color: var(--green);
+  background: #b8d8c3;
 }
 
 .projects {
@@ -921,21 +956,21 @@ footer {
 .footgrid p {
   max-width: 280px;
   color: #9fb4a8;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
 }
 
 .footgrid h4 {
   margin: 0 0 17px;
   color: var(--white);
-  font: 700 13px var(--font-manrope), "Segoe UI", Arial, sans-serif;
+  font: 700 14px var(--font-manrope), "Segoe UI", Arial, sans-serif;
 }
 
 .footgrid a {
   display: block;
   margin: 10px 0;
   color: #a9beb2;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .copyright {
@@ -947,11 +982,30 @@ footer {
   padding-top: 18px;
   border-top: 1px solid #ffffff20;
   color: #8fa69a;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .copyright > :last-child {
   text-align: right;
+}
+
+.developer-credit {
+  justify-self: center;
+  color: #a9beb2;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.developer-credit:hover,
+.developer-credit:focus-visible {
+  color: #d7e4dc;
+}
+
+.developer-credit:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
 }
 
 @media (max-width: 850px) {
@@ -996,7 +1050,10 @@ footer {
   }
 
   .stat:nth-child(3) {
+    grid-column: 1 / -1;
     padding-left: 0;
+    border-right: 0;
+    text-align: center;
   }
 
   .cards,

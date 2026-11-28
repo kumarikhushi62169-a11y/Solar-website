@@ -1,14 +1,25 @@
 import Image from "next/image";
 
-const products = [
+type Product = {
+  tag: string;
+  title: string;
+  text: string;
+  image: string;
+  alt: string;
+  imagePosition?: string;
+  imageScale?: number;
+  imageInset?: boolean;
+  datasheet: string | null;
+};
+
+const products: Product[] = [
   {
     tag: "Solar energy",
     title: "Rooftop Solar Systems",
     text: "High-efficiency solar installations for residential and commercial buildings. Reduce grid dependency and electricity costs.",
     image: "/images/service-home.jpg",
     alt: "Rooftop solar panels on a home",
-    href: "#contact",
-    action: "Explore solution →",
+    datasheet: null,
   },
   {
     tag: "Power management",
@@ -16,8 +27,7 @@ const products = [
     text: "Smart inverter systems that optimize energy conversion, storage and distribution for reliable performance.",
     image: "/images/solar-09-product.jpg",
     alt: "Solar energy inverter equipment",
-    href: "#contact",
-    action: "Explore solution →",
+    datasheet: null,
   },
   {
     tag: "Featured technology",
@@ -26,8 +36,7 @@ const products = [
     image: "/images/solar-farm.png",
     alt: "Aerial view of a solar farm with rows of photovoltaic panels",
     imageScale: 1.12,
-    href: "#technology",
-    action: "Learn more →",
+    datasheet: null,
   },
   {
     tag: "Intelligent systems",
@@ -35,8 +44,7 @@ const products = [
     text: "Intelligent energy distribution concepts for efficient power management and connected infrastructure.",
     image: "/images/gallery-clean-03.jpg",
     alt: "Clean energy infrastructure concept",
-    href: "#contact",
-    action: "Explore solution →",
+    datasheet: null,
   },
   {
     tag: "Data & insights",
@@ -44,8 +52,7 @@ const products = [
     text: "Monitoring and analytics concepts to track energy consumption and generation in real time.",
     image: "/images/solar-12-card.jpg",
     alt: "Solar energy monitoring and system components",
-    href: "#contact",
-    action: "Explore solution →",
+    datasheet: null,
   },
   {
     tag: "Made to fit",
@@ -54,9 +61,8 @@ const products = [
     image: "/images/service-commercial.jpg",
     alt: "Commercial solar installation application",
     imagePosition: "center top",
-    imageScale: 1.08,
-    href: "#contact",
-    action: "Talk to our team →",
+    imageInset: true,
+    datasheet: null,
   },
 ];
 
@@ -67,12 +73,12 @@ export default function Services() {
         <div className="section-head">
           <div className="kicker">Our products</div>
           <h2>Cutting-edge renewable energy solutions.</h2>
-          <p>Integrated technologies designed to help homes, businesses and public infrastructure move towards a cleaner energy future.</p>
+          <p>Integrated technologies designed to help utility-scale projects, businesses and public infrastructure move towards a cleaner energy future.</p>
         </div>
         <div className="cards">
           {products.map((product) => (
             <article className="card" key={product.title}>
-              <div className="card-media">
+              <div className={product.imageInset ? "card-media card-media-inset" : "card-media"}>
                 <Image
                   src={product.image}
                   alt={product.alt}
@@ -89,7 +95,21 @@ export default function Services() {
                 <span className="tag">{product.tag}</span>
                 <h3>{product.title}</h3>
                 <p>{product.text}</p>
-                <a className="arrow" href={product.href}>{product.action}</a>
+                {product.datasheet ? (
+                  <a className="datasheet-button" href={product.datasheet} download>
+                    Download Datasheet
+                  </a>
+                ) : (
+                  <button
+                    className="datasheet-button"
+                    type="button"
+                    disabled
+                    aria-label={`Download Datasheet for ${product.title}`}
+                    title={`PDF datasheet for ${product.title} is not available yet`}
+                  >
+                    Download Datasheet
+                  </button>
+                )}
               </div>
             </article>
           ))}

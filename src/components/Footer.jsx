@@ -40,7 +40,15 @@ export default function Footer() {
         </div>
         <div className="copyright">
           <span>© 2026 Piezowabe Energy Pvt. Ltd. All rights reserved.</span>
-          <span>Develop by affobe.com</span>
+          <a
+            className="developer-credit"
+            href="https://wa.me/918859868597"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contact Affobe on WhatsApp"
+          >
+            Develop by affobe.com
+          </a>
           <span>Turning Every Step into Sustainable Power.</span>
         </div>
       </div>
