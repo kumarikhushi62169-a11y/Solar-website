@@ -1,4 +1,7 @@
+ "use client";
+
 import Image from "next/image";
+import type { CSSProperties, PointerEvent } from "react";
 
 type Product = {
   tag: string;
@@ -67,6 +70,20 @@ const products: Product[] = [
 ];
 
 export default function Services() {
+  const moveImageWithCursor = (event: PointerEvent<HTMLDivElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+
+    event.currentTarget.style.setProperty("--image-x", `${x * 10}px`);
+    event.currentTarget.style.setProperty("--image-y", `${y * 7}px`);
+  };
+
+  const resetImagePosition = (event: PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty("--image-x", "0px");
+    event.currentTarget.style.setProperty("--image-y", "0px");
+  };
+
   return (
     <section className="section" id="products">
       <div className="wrap">
@@ -78,7 +95,12 @@ export default function Services() {
         <div className="cards">
           {products.map((product) => (
             <article className="card" key={product.title}>
-              <div className={product.imageInset ? "card-media card-media-inset" : "card-media"}>
+              <div
+                className={product.imageInset ? "card-media card-media-inset" : "card-media"}
+                onPointerMove={moveImageWithCursor}
+                onPointerLeave={resetImagePosition}
+                style={{ "--image-scale": product.imageScale ?? 1 } as CSSProperties}
+              >
                 <Image
                   src={product.image}
                   alt={product.alt}
@@ -86,7 +108,6 @@ export default function Services() {
                   sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 30vw"
                   style={{
                     objectPosition: product.imagePosition ?? "center",
-                    transform: product.imageScale ? `scale(${product.imageScale})` : undefined,
                     transformOrigin: product.imagePosition ?? "center",
                   }}
                 />

@@ -6,37 +6,42 @@ const campaigns = [
     alt: "Modern home with rooftop solar panels",
     sector: "Utility-Scale Solar",
     position: "center",
-    scale: "1.08",
+    baseZoom: true,
   },
   {
     image: "/images/hero-background-sharp.webp",
     alt: "Rooftop solar panels on a home surrounded by greenery",
     sector: "Smart City Walkways",
     position: "center",
+    baseZoom: false,
   },
   {
     image: "/images/piezowabe/piezowabe-07.jpg",
     alt: "Solar electric fencing campaign for farm security",
     sector: "Solar Electric Fencing",
     position: "50% 50%",
+    baseZoom: false,
   },
   {
     image: "/images/piezowabe/piezowabe-08.jpg",
     alt: "Solar technician promoting solar panel installation",
     sector: "Rooftop Solar",
     position: "50% 50%",
+    baseZoom: false,
   },
   {
     image: "/images/piezowabe/piezowabe-09.jpg",
     alt: "Solar product and seasonal offer campaign artwork",
     sector: "Commercial Solar",
     position: "50% 50%",
+    baseZoom: false,
   },
   {
     image: "/images/piezowabe/piezowabe-11.jpg",
     alt: "Home solar campaign showing rooftop panels and a solar installer",
     sector: "Metro & Airport Infrastructure",
     position: "50% 50%",
+    baseZoom: false,
   },
 ];
 
@@ -58,10 +63,13 @@ export default function Gallery() {
                   alt={campaign.alt}
                   fill
                   sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 30vw"
-                  className="project-poster"
+                  className={
+                    campaign.baseZoom
+                      ? "project-poster project-poster-base-zoom"
+                      : "project-poster"
+                  }
                   style={{
                     objectPosition: campaign.position ?? "50% 50%",
-                    transform: campaign.scale ? `scale(${campaign.scale})` : undefined,
                   }}
                 />
               </div>
