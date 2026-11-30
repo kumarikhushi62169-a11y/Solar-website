@@ -35,15 +35,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" id="top">
+      <head>
+        <Script
+          src="https://cdn.leadora.in/l.js"
+          data-site="ls_CDqi8LeU3JBPRsi5"
+          strategy="beforeInteractive"
+        />
+      </head>
       <body className={`${dmSans.variable} ${manrope.variable}`}>
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
-        <Script
-          src="https://cdn.leadora.in/l.js"
-          data-site="ls_CDqi8LeU3JBPRsi5"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );
