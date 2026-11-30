@@ -1,9 +1,9 @@
 import Image from "next/image";
 
 const steps = [
-  ["01", "Pressure application", "A footstep applies mechanical pressure to sensors embedded beneath the floor surface."],
-  ["02", "Energy conversion", "Piezoelectric materials convert mechanical strain into electrical charge."],
-  ["03", "Power storage & use", "Generated electricity is collected, conditioned and stored or used for suitable low-power applications."],
+  ["01", "Footstep pressure", "A person's weight slightly flexes a floor tile and its embedded piezoelectric elements."],
+  ["02", "Electrical charge", "The material converts mechanical strain into a small electrical charge with each step."],
+  ["03", "Condition & use", "Power electronics prepare the output for storage or low-power lighting and sensors. Yield depends on foot traffic and system design."],
 ];
 
 const applications = [
@@ -22,9 +22,9 @@ export default function Technology() {
         <div className="wrap tech">
           <div>
             <div className="kicker">Flagship innovation</div>
-            <h2>Every step can become a source of energy.</h2>
+            <h2>How piezoelectric floors turn footsteps into energy.</h2>
             <p className="lead" style={{ color: "#bdcec4" }}>
-              Piezoelectric floor technology converts mechanical pressure from footsteps into electrical charge through piezoelectric materials.
+              Piezoelectric floor tiles capture a small amount of energy when they flex under footsteps. Embedded materials convert that pressure into electrical charge, which can be conditioned and stored for suitable low-power uses.
             </p>
             <div className="steps">
               {steps.map(([number, title, description]) => (
@@ -42,15 +42,14 @@ export default function Technology() {
           <div className="techvisual">
             <div className="tile">
               <Image
-                src="/images/solar-07-clean.jpg"
-                alt="Solar panels as an example of clean-energy technology"
+                src="/images/piezoelectric-floor.svg"
+                alt="Illustration of modular piezoelectric floor tiles generating energy from footsteps"
                 fill
                 sizes="(max-width: 850px) 84vw, 40vw"
               />
-              <div className="tileicon" aria-hidden="true">⚡</div>
             </div>
-            <div className="energybar"><span>Footstep energy harvesting</span><b>SMART FLOOR SYSTEM</b></div>
-            <div className="energybar"><span>Modular installation</span><span>IoT-ready concept</span></div>
+            <div className="energybar"><span>Footstep energy harvesting</span><b>PIEZOELECTRIC FLOOR</b></div>
+            <div className="energybar"><span>Modular floor tiles</span><span>Low-power devices</span></div>
           </div>
         </div>
       </section>

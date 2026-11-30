@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="floor" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCE9DF"/>
+      <stop offset="1" stop-color="#91B1A3"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="390" y1="205" x2="410" y2="315" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB23B"/>
+      <stop offset="1" stop-color="#FF5D4C"/>
+    </linearGradient>
+    <pattern id="tiles" width="108" height="108" patternUnits="userSpaceOnUse">
+      <path d="M-54 0 54 108 162 0M-54 108 54 0 162 108" stroke="#F7FFF8" stroke-opacity=".72" stroke-width="1.8"/>
+    </pattern>
+    <filter id="bolt-shadow" x="335" y="175" width="140" height="175" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="4" dy="7" stdDeviation="7" flood-color="#173C30" flood-opacity=".65"/>
+    </filter>
+  </defs>
+  <rect width="800" height="520" fill="url(#floor)"/>
+  <rect width="800" height="520" fill="url(#tiles)"/>
+  <path d="m414 205-44 63h27l-8 47 43-65h-27l18-45h-9Z" fill="url(#bolt)" filter="url(#bolt-shadow)"/>
+</svg>
