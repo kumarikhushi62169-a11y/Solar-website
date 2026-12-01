@@ -39,7 +39,7 @@ export default function RootLayout({
         <Script
           src="https://cdn.leadora.in/l.js"
           data-site="ls_CDqi8LeU3JBPRsi5"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
       </head>
       <body className={`${dmSans.variable} ${manrope.variable}`}>
